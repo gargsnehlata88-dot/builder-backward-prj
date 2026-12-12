@@ -1,0 +1,12 @@
+# Python packages this tool needs. Install with:
+#   python -m venv .venv
+#   .venv\Scripts\pip install -r requirements.txt      (Windows)
+#   .venv/bin/pip install -r requirements.txt          (macOS / Linux)
+
+google-api-python-client>=2.100,<3
+google-auth>=2.23,<3
+PyMySQL>=1.1,<2
+tomli>=2.0; python_version < "3.11"
+
+# Only needed to run the tests (pytest tests/)
+pytest>=7.4,<9

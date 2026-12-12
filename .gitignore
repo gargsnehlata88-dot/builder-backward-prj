@@ -1,0 +1,37 @@
+# ---- Secrets and real configuration (never commit these) ----
+config.toml
+.env
+secrets/
+*service-account*.json
+*service_account*.json
+google-key*.json
+*token*.json
+
+# Database dumps and exports
+*.sql
+*.sql.gz
+*.dump
+*.bak
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# ---- Editors and OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log
+logs/
