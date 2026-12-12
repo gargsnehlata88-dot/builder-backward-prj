@@ -1,0 +1,60 @@
+# =====================================================================
+#  Builder Backward — configuration
+# ---------------------------------------------------------------------
+#  1. Copy this file to  config.toml  (same folder as run.py).
+#  2. Fill in every value marked CHANGE ME.
+#  3. Do not commit config.toml. It is already in .gitignore.
+#
+#  You can paste a full Google Sheets link or a spreadsheet id.
+#  Example link: https://docs.google.com/spreadsheets/d/1AbCdEf.../edit#gid=0
+# =====================================================================
+
+[source]
+# The workbook with "AS Targets". Paste the link from your browser.
+spreadsheet = "CHANGE ME: https://docs.google.com/spreadsheets/d/.../edit"
+# The tab that holds the PRG ID in column A and the locality in column B.
+tab = "Critical"
+
+[target]
+# The workbook "Builder Backward". Paste the link from your browser.
+spreadsheet = "CHANGE ME: https://docs.google.com/spreadsheets/d/.../edit"
+# Tab names, exactly as shown at the bottom of the sheet.
+tab_prj = "PRJ"            # steps 1, 3, 4, 5 work here
+tab_nearby = "Nearby Lock" # step 2: SQL text in D1, results go to AB1
+tab_lock = "PRJ Lock BB"   # step 6: final output, two columns
+
+[google]
+# Path to the service account key file (JSON). Keep it outside the repo
+# if you can: for example C:/Users/Snehlata/secrets/bb-key.json
+service_account_file = "secrets/service-account.json"
+# Optional fallback: a user OAuth token file (authorized_user JSON).
+# Leave empty to always use the service account.
+user_token_file = ""
+
+[database]
+# Your MariaDB server. The tool only reads: it runs the query from
+# "Nearby Lock"!D1 and nothing else.
+host = "127.0.0.1"
+port = 3306
+database = "CHANGE ME"
+user = "CHANGE ME"
+# Leave password empty and put it in an environment variable instead.
+# The variable name is password_env (default BB_DB_PASSWORD).
+# You can also put it in a local .env file next to config.toml.
+password = ""
+password_env = "BB_DB_PASSWORD"
+
+[run]
+# Where the query result starts on the "Nearby Lock" tab.
+query_output_cell = "AB1"
+
+# Which side of the hyphen is the PRG ID: "first" or "second".
+#   "first"  -> 123-45  gives PRG ID 123, locality ID 45
+#   "second" -> 123-45  gives PRG ID 45,  locality ID 123
+prg_id_side = "first"
+
+# Remove duplicate PRG ID / locality ID pairs. true = keep one copy.
+dedupe = true
+
+# Start in dry-run mode when --dry-run is not given. Keep false for real runs.
+dry_run = false
