@@ -1,0 +1,3 @@
+from builder_backward.cli import main
+
+main()
